@@ -226,6 +226,10 @@ const Webchat = forwardRef<WebchatRef | null, WebchatProps>((props, ref) => {
       themeUpdates,
     } = botonicState || {}
     session = initSession(session)
+    session = {
+      ...session,
+      user: updateUserLocaleAndCountry({ ...session.user }),
+    }
     updateSession(session)
     if (shouldKeepSessionOnReload({ initialDevSettings, devSettings })) {
       if (messages) {
@@ -241,13 +245,19 @@ const Webchat = forwardRef<WebchatRef | null, WebchatProps>((props, ref) => {
         })
       }
       if (initialSession) {
-        updateSession(merge(initialSession, session))
+        const mergedSession = merge(initialSession, session)
+        mergedSession.user = updateUserLocaleAndCountry({
+          ...mergedSession.user,
+        })
+        updateSession(mergedSession)
       }
       if (lastRoutePath) {
         updateLastRoutePath(lastRoutePath)
       }
     } else {
-      updateSession(merge(initialSession, session))
+      const mergedSession = merge(initialSession, session)
+      mergedSession.user = updateUserLocaleAndCountry({ ...mergedSession.user })
+      updateSession(mergedSession)
     }
     if (devSettings) {
       updateDevSettings(devSettings)
@@ -506,7 +516,10 @@ const Webchat = forwardRef<WebchatRef | null, WebchatProps>((props, ref) => {
         themeUpdates as WebchatTheme
       )
     }
-    updateSession(merge(webchatState.session, { user: userToUpdate }))
+    const user = updateUserLocaleAndCountry(
+      merge({}, webchatState.session.user, userToUpdate)
+    )
+    updateSession(merge(webchatState.session, { user }))
   }
 
   useImperativeHandle(ref, () => ({
