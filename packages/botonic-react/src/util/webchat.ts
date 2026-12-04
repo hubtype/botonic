@@ -5,7 +5,11 @@ import { v7 as uuidv7 } from 'uuid'
 import { WEBCHAT } from '../constants'
 import type { ClientUser } from '../webchat/context/types'
 import type { WebchatTheme } from '../webchat/theme/types'
-import { getCountryFromTimeZone, normalizeLocale } from './i18n'
+import {
+  getCountryFromTimeZone,
+  normalizeCountryCode,
+  normalizeLocale,
+} from './i18n'
 import { getProperty } from './objects'
 
 /**
@@ -80,13 +84,14 @@ function getLocale(user: Partial<ClientUser>) {
 }
 
 function getCountry(user: Partial<ClientUser>) {
-  if (user.country) {
-    return user.country
+  const explicitCountry =
+    user.country || (user.extra_data?.country as string | undefined)
+
+  if (explicitCountry) {
+    return normalizeCountryCode(explicitCountry)
   }
 
-  return user.extra_data?.country
-    ? (user.extra_data?.country as string)
-    : getCountryFromTimeZone()
+  return getCountryFromTimeZone()
 }
 
 function getSystemLocale(user: Partial<ClientUser>) {

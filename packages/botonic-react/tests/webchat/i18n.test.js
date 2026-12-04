@@ -6,6 +6,7 @@
 // eslint-disable-next-line filenames/match-regex
 import {
   getCountryFromTimeZone,
+  normalizeCountryCode,
   normalizeLocale,
   timeZoneToCountryCode,
 } from '../../src/util/i18n'
@@ -167,6 +168,22 @@ describe('TEST: normalizeLocale - locale normalization', () => {
         expect(normalizeLocale(locale)).toBe(expected)
       }
     )
+  })
+})
+
+describe('TEST: normalizeCountryCode', () => {
+  it.each([
+    ['es', 'ES'],
+    ['ES', 'ES'],
+    [' mx ', 'MX'],
+  ])('normalizes "%s" -> "%s"', (country, expected) => {
+    expect(normalizeCountryCode(country)).toBe(expected)
+  })
+
+  it('returns undefined for empty values', () => {
+    expect(normalizeCountryCode()).toBeUndefined()
+    expect(normalizeCountryCode('')).toBeUndefined()
+    expect(normalizeCountryCode('   ')).toBeUndefined()
   })
 })
 
