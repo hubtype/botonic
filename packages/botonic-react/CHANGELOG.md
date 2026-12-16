@@ -8,6 +8,10 @@
 
 ### Fixed
 
+## [0.58.1] - 2026-12-16
+
+### Fixed
+
 - [PR-3310](https://github.com/hubtype/botonic/pull/3310): Normalize `session.user.country` to uppercase (ISO 3166-1 alpha-2) when loading the session, updating the user, and before sending messages to the backend.
 
 ## [0.58.0] - 2026-11-10
