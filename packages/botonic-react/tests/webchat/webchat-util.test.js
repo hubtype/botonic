@@ -7,6 +7,7 @@ import {
   createUser,
   initSession,
   shouldKeepSessionOnReload,
+  updateUserLocaleAndCountry,
 } from '../../src/util/webchat'
 
 describe('TEST: User Creation', () => {
@@ -40,6 +41,26 @@ describe('TEST: Session initialization', () => {
     expect(sut.user.id).toBeTruthy()
     expect(sut.user.name).toMatch('WebKit')
     expect(sut.extra_data).toEqual('some-extra-data')
+  })
+})
+
+describe('TEST: updateUserLocaleAndCountry', () => {
+  it('normalizes country code to uppercase', () => {
+    const user = updateUserLocaleAndCountry({
+      id: '1',
+      name: 'test',
+      country: 'es',
+    })
+    expect(user.country).toBe('ES')
+  })
+
+  it('normalizes country from extra_data', () => {
+    const user = updateUserLocaleAndCountry({
+      id: '1',
+      name: 'test',
+      extra_data: { country: 'mx' },
+    })
+    expect(user.country).toBe('MX')
   })
 })
 

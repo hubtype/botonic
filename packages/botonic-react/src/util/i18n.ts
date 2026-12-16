@@ -41,6 +41,23 @@ export function normalizeLocale(locale = navigator.language) {
 }
 
 /**
+ * Normalizes an ISO 3166-1 alpha-2 country code to uppercase.
+ * @example
+ * normalizeCountryCode('es') // 'ES'
+ * normalizeCountryCode(' US ') // 'US'
+ */
+export function normalizeCountryCode(country?: string): string | undefined {
+  if (!country) {
+    return undefined
+  }
+  const trimmed = country.trim()
+  if (!trimmed) {
+    return undefined
+  }
+  return trimmed.toUpperCase()
+}
+
+/**
  * Gets the country code from a time zone string.
  * @param timeZone - IANA time zone string (e.g., 'Europe/Madrid')
  * @returns ISO 3166-1 alpha-2 country code (e.g., 'ES') or undefined if not found
